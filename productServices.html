@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | YallahBee3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="navStyle.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 5rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb-custom {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-full);
+            padding: 0.5rem 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb-custom a {
+            color: white;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .breadcrumb-custom a:hover {
+            color: var(--gold);
+        }
+
+        /* Action Cards */
+        .action-section {
+            padding: 3rem 0;
+            background: var(--light-bg);
+        }
+
+        .action-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            border: 1px solid var(--border);
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transform: scaleX(0);
+            transition: transform var(--transition-base);
+        }
+
+        .action-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .action-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            transition: all var(--transition-base);
+        }
+
+        .action-card:hover .action-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .action-icon.buy {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(233, 69, 96, 0.05));
+            color: var(--accent);
+        }
+
+        .action-icon.sell {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(212, 165, 116, 0.05));
+            color: var(--gold);
+        }
+
+        .action-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .action-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .action-link:hover {
+            gap: 0.75rem;
+            color: var(--accent-hover);
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, var(--light-bg) 0%, white 100%);
+        }
+
+        .video-wrapper {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(26, 26, 46, 0.4) 100%);
+            pointer-events: none;
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            border: 1px solid var(--border);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--light-bg);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .product-wishlist {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            color: var(--text-muted);
+        }
+
+        .product-wishlist:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-add-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.25rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Calculator CTA */
+        .calculator-cta {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .calculator-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .calculator-cta p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-calculator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-calculator:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+            color: var(--accent);
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="homePage.html">Yallah<span>Bee3</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="homePage.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="productServices.html">Marketplace</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Resources.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contactUs.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-primary" href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb-custom mb-4">
+                <a href="homePage.html"><i class="fas fa-home me-1"></i> Home</a>
+                <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                <span>Marketplace</span>
+            </div>
+            <h1>Discover Amazing Deals</h1>
+            <p>Browse curated products from sellers across Jordan. From electronics to handmade crafts, find exactly what you need.</p>
+        </div>
+    </section>
+
+    <!-- Action Cards -->
+    <section class="action-section">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5">
+                    <div class="action-card">
+                        <div class="action-icon buy">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3>Buy</h3>
+                        <p>Explore our curated range of products and services tailored to your needs. Find the best deals from verified sellers.</p>
+                        <a href="#products" class="action-link">
+                            Start Shopping <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="action-card">
+                        <div class="action-icon sell">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>Sell</h3>
+                        <p>Join our platform to sell your products or services to a wider audience across all governorates of Jordan.</p>
+                        <a href="login.html" class="action-link">
+                            Start Selling <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container">
+            <div class="video-wrapper reveal">
+                <video autoplay loop muted playsinline>
+                    <source src="pics/product and srevices video.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title reveal">Featured Products</h2>
+            <p class="section-subtitle reveal">Handpicked items from our top-rated sellers</p>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/71OGys4EQ+L._AC_SL1500_.jpg" alt="Samsung Monitor">
+                            <span class="product-badge">Best Seller</span>
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Electronics</span>
+                            <h3 class="product-title">SAMSUNG 34" Ultra-Wide Monitor</h3>
+                            <p class="product-desc">100Hz, 350 nit brightness, USB-C connectivity, adjustable stand with intelligent eye care technology.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$499</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/cl.jpg" alt="LED Mirror Alarm">
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Home & Living</span>
+                            <h3 class="product-title">LED Mirror Table Alarm Clock</h3>
+                            <p class="product-desc">Night light desktop USB alarm clock with smart home decor features and ambient lighting.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$24.99</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/unnamed.jpg" alt="Rattan Tray">
+                            <span class="product-badge">Handmade</span>
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Handcrafts</span>
+                            <h3 class="product-title">Handmade Rattan Serving Tray</h3>
+                            <p class="product-desc">Double ear tea tray, fruit plate, bread snack basket with heat insulation trivet mat.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$2.99</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/unnamed (1).jpg" alt="Resin Vase">
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Decor</span>
+                            <h3 class="product-title">Resin Flower Vase</h3>
+                            <p class="product-desc">Perfect for boho wedding party home decor, aesthetic room decoration, spring summer accents.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$13.99</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/bagjpg.jpg" alt="Canvas Tote">
+                            <span class="product-badge">Trending</span>
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Fashion</span>
+                            <h3 class="product-title">Simple Canvas Tote Bag</h3>
+                            <p class="product-desc">Multi-pocket shoulder bag, versatile handbag perfect for school, commuting, and shopping.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$4.80</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/squeeze.jpg" alt="Squeeze Chicken">
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Toys</span>
+                            <h3 class="product-title">Funny Squeeze Chicken</h3>
+                            <p class="product-desc">Anti-stress tricky toy, gag gift for children and adults. Perfect stress relief companion.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$2.50</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/Led.jpg" alt="LED Note Board">
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Lighting</span>
+                            <h3 class="product-title">Night Lights Note Board</h3>
+                            <p class="product-desc">Creative LED night light USB message board with pen. Ideal gift for decoration and ambiance.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$3.50</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/cat.jpg" alt="Cat Poster">
+                            <span class="product-badge">New</span>
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Art</span>
+                            <h3 class="product-title">Unframed Canvas Poster</h3>
+                            <p class="product-desc">Black cat coffee poster, "More Espresso Less Depresso" canvas print for bedroom and living room.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$8.48</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="pics/cup.jpg" alt="JS Mug">
+                            <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Drinkware</span>
+                            <h3 class="product-title">JavaScript Coffee Code Mug</h3>
+                            <p class="product-desc">Black glossy mug with programming code design. Perfect gift for developers and coders.</p>
+                            <div class="product-footer">
+                                <span class="product-price">$7.99</span>
+                                <button class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator CTA -->
+    <section class="calculator-cta">
+        <div class="container">
+            <h2>Calculate Your Total</h2>
+            <p>Use our built-in price calculator to estimate your shopping cart total before checkout.</p>
+            <a href="calculations.html" class="btn-calculator">
+                <i class="fas fa-calculator"></i> Go to Calculator
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <h5 class="mb-3" style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">YallahBee3</h5>
+                    <p class="mb-4" style="opacity: 0.7; max-width: 300px;">Empowering local trade and economic growth across Jordan. Your community marketplace.</p>
+                    <div class="social-icons justify-content-start">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Platform</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="productServices.html">Marketplace</a></li>
+                        <li class="mb-2"><a href="calculations.html">Price Calculator</a></li>
+                        <li class="mb-2"><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="aboutus.html">Our Story</a></li>
+                        <li class="mb-2"><a href="aboutus.html">Founders</a></li>
+                        <li class="mb-2"><a href="contactUs.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="contactUs.html">Help Center</a></li>
+                        <li class="mb-2"><a href="contactUs.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="Resources.html">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 border-top">
+                <p class="mb-0" style="opacity: 0.5; font-size: 0.85rem;">© 2026 YallahBee3 Jordan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Wishlist toggle
+        document.querySelectorAll('.product-wishlist').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.background = 'var(--accent)';
+                    this.style.color = 'white';
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.style.background = 'white';
+                    this.style.color = 'var(--text-muted)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

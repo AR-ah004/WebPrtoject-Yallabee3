@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Calculator | YallahBee3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="navStyle.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 5rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb-custom {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-full);
+            padding: 0.5rem 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb-custom a {
+            color: white;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .breadcrumb-custom a:hover {
+            color: var(--gold);
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 5rem 0;
+            background: var(--light-bg);
+            min-height: calc(100vh - 300px);
+        }
+
+        .calculator-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calculator-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-card .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Item Row */
+        .item-row {
+            background: var(--light-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--border);
+            transition: all var(--transition-fast);
+        }
+
+        .item-row:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .item-row-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .item-row-header i {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(212, 165, 116, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .item-row-header span {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .item-row .form-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .item-row .form-control {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            transition: all var(--transition-fast);
+        }
+
+        .item-row .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.08);
+            outline: none;
+        }
+
+        .item-row .form-select {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .item-row .form-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.08);
+            outline: none;
+        }
+
+        .error-message {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .error-message::before {
+            content: '\f071';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.7rem;
+        }
+
+        /* Buttons */
+        .btn-calc {
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-calc-primary {
+            background: linear-gradient(135deg, var(--accent), #c73e54);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-calc-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .btn-calc-danger {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-calc-danger:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(233, 69, 96, 0.05);
+        }
+
+        /* Total Display */
+        .total-display {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-lg);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .total-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .total-display-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .total-display-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .total-display-value span {
+            font-size: 1.25rem;
+            opacity: 0.7;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            padding: 0 0 5rem;
+            background: var(--light-bg);
+        }
+
+        .tips-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tips-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-card h3 i {
+            color: var(--gold);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tip-item:last-child {
+            border-bottom: none;
+        }
+
+        .tip-item i {
+            color: var(--accent);
+            margin-top: 0.2rem;
+            font-size: 0.85rem;
+        }
+
+        .tip-item span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="homePage.html">Yallah<span>Bee3</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="homePage.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productServices.html">Marketplace</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Resources.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contactUs.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-primary" href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb-custom mb-4">
+                <a href="homePage.html"><i class="fas fa-home me-1"></i> Home</a>
+                <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                <span>Price Calculator</span>
+            </div>
+            <h1>Price Calculator</h1>
+            <p>Quickly estimate your shopping total with our easy-to-use calculator.</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-card reveal">
+                <h2><i class="fas fa-calculator me-2" style="color: var(--accent);"></i>Item Price Calculator</h2>
+                <p class="subtitle">Enter item prices and quantities to calculate your total</p>
+
+                <form id="priceForm">
+                    <!-- Item 1 -->
+                    <div class="item-row">
+                        <div class="item-row-header">
+                            <i class="fas fa-tag"></i>
+                            <span>Item 1</span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-7">
+                                <label class="form-label">Price (USD)</label>
+                                <input type="text" class="form-control" id="itemPrice1" placeholder="e.g., 49.99">
+                                <div class="error-message" id="itemPrice1Error"></div>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Quantity</label>
+                                <select class="form-select" id="itemQuantity1">
+                                    <option value="1">1 piece</option>
+                                    <option value="2">2 pieces</option>
+                                    <option value="3">3 pieces</option>
+                                    <option value="4">4 pieces</option>
+                                    <option value="5">5 pieces</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="item-row">
+                        <div class="item-row-header">
+                            <i class="fas fa-tag"></i>
+                            <span>Item 2</span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-7">
+                                <label class="form-label">Price (USD)</label>
+                                <input type="text" class="form-control" id="itemPrice2" placeholder="e.g., 24.99">
+                                <div class="error-message" id="itemPrice2Error"></div>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Quantity</label>
+                                <select class="form-select" id="itemQuantity2">
+                                    <option value="1">1 piece</option>
+                                    <option value="2">2 pieces</option>
+                                    <option value="3">3 pieces</option>
+                                    <option value="4">4 pieces</option>
+                                    <option value="5">5 pieces</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-3 justify-content-center mt-4">
+                        <button type="button" class="btn-calc btn-calc-primary" onclick="calculateTotal()">
+                            <i class="fas fa-plus"></i> Add Prices
+                        </button>
+                        <button type="button" class="btn-calc btn-calc-danger" onclick="resetTotal()">
+                            <i class="fas fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Total Display -->
+                    <div class="total-display" id="totalDisplay" style="display: none;">
+                        <div class="total-display-label">Total Amount</div>
+                        <div class="total-display-value" id="totalPriceValue">$0.00</div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="tips-card reveal">
+                <h3><i class="fas fa-lightbulb"></i> Shopping Tips</h3>
+                <div class="tip-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Always compare prices across multiple sellers before making a purchase.</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Check seller ratings and reviews to ensure a safe transaction.</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Use our price calculator to budget your shopping before checkout.</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Look for bundle deals when buying multiple items from the same seller.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <h5 class="mb-3" style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">YallahBee3</h5>
+                    <p class="mb-4" style="opacity: 0.7; max-width: 300px;">Empowering local trade and economic growth across Jordan. Your community marketplace.</p>
+                    <div class="social-icons justify-content-start">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Platform</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="productServices.html">Marketplace</a></li>
+                        <li class="mb-2"><a href="calculations.html">Price Calculator</a></li>
+                        <li class="mb-2"><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="aboutus.html">Our Story</a></li>
+                        <li class="mb-2"><a href="aboutus.html">Founders</a></li>
+                        <li class="mb-2"><a href="contactUs.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="contactUs.html">Help Center</a></li>
+                        <li class="mb-2"><a href="contactUs.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="Resources.html">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 border-top">
+                <p class="mb-0" style="opacity: 0.5; font-size: 0.85rem;">© 2026 YallahBee3 Jordan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Calculator Logic
+        var total = 0;
+
+        function calculateTotal() {
+            document.getElementById("itemPrice1Error").innerHTML = "";
+            document.getElementById("itemPrice2Error").innerHTML = "";
+            document.getElementById("itemPrice1").style.borderColor = "";
+            document.getElementById("itemPrice2").style.borderColor = "";
+
+            var itemPrice1 = document.getElementById("itemPrice1").value.trim();
+            var itemQuantity1 = document.getElementById("itemQuantity1").value;
+            var itemPrice2 = document.getElementById("itemPrice2").value.trim();
+            var itemQuantity2 = document.getElementById("itemQuantity2").value;
+
+            var valid = true;
+            var price = /^[0-9]+(\.[0-9]{1,2})?$/;
+
+            if (!price.test(itemPrice1) || itemPrice1 === "") {
+                document.getElementById("itemPrice1Error").innerHTML = "Please enter a valid price.";
+                document.getElementById("itemPrice1").style.borderColor = "var(--accent)";
+                valid = false;
+            }
+            if (!price.test(itemPrice2) || itemPrice2 === "") {
+                document.getElementById("itemPrice2Error").innerHTML = "Please enter a valid price.";
+                document.getElementById("itemPrice2").style.borderColor = "var(--accent)";
+                valid = false;
+            }
+
+            if (valid) {
+                var itemTotal1 = parseFloat(itemPrice1) * parseInt(itemQuantity1);
+                var itemTotal2 = parseFloat(itemPrice2) * parseInt(itemQuantity2);
+                total += itemTotal1 + itemTotal2;
+
+                document.getElementById("totalDisplay").style.display = "block";
+                document.getElementById("totalPriceValue").innerHTML = '<span>$</span>' + total.toFixed(2);
+            }
+        }
+
+        function resetTotal() {
+            total = 0;
+            document.getElementById("totalDisplay").style.display = "none";
+            document.getElementById("totalPriceValue").innerHTML = '<span>$</span>0.00';
+            document.getElementById("itemPrice1").value = "";
+            document.getElementById("itemPrice2").value = "";
+            document.getElementById("itemQuantity1").value = "1";
+            document.getElementById("itemQuantity2").value = "1";
+            document.getElementById("itemPrice1Error").innerHTML = "";
+            document.getElementById("itemPrice2Error").innerHTML = "";
+            document.getElementById("itemPrice1").style.borderColor = "";
+            document.getElementById("itemPrice2").style.borderColor = "";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* YallahBee3 - Global Styles */
+/* This file provides base styles that complement navStyle.css */
+
+body {
+    background-color: #f8f9fc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+    background: rgba(233, 69, 96, 0.2);
+    color: #1a1a2e;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+    outline: 2px solid #e94560;
+    outline-offset: 2px;
+}
+
+/* Image loading placeholder */
+img {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+/* Link defaults */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Prevent text selection on interactive elements */
+button, .btn, .nav-link {
+    user-select: none;
+}
+
+/* Loading animation for async content */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Print styles */
+@media print {
+    .navbar, footer, .btn, .social-icons {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .card, .auth-card, .form-card, .calculator-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}

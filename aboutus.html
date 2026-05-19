@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | YallahBee3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="navStyle.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 5rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb-custom {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-full);
+            padding: 0.5rem 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb-custom a {
+            color: white;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .breadcrumb-custom a:hover {
+            color: var(--gold);
+        }
+
+        /* Accordion Redesign */
+        .accordion-section {
+            padding: 5rem 0;
+            background: var(--light-bg);
+        }
+
+        .accordion-item {
+            border: none;
+            background: white;
+            border-radius: var(--radius-lg) !important;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .accordion-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .accordion-button {
+            padding: 1.75rem 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: white;
+            border: none;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: white;
+            color: var(--accent);
+        }
+
+        .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23e94560' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            width: 1.25rem;
+            height: 1.25rem;
+            background-size: 1.25rem;
+            transition: transform var(--transition-base);
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            padding: 0 2rem 2rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .accordion-body p {
+            margin-bottom: 0;
+        }
+
+        .accordion-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(212, 165, 116, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--accent);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Founders Section */
+        .founders-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .founders-section .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .founders-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .founders-section .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .founder-card {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            aspect-ratio: 3/4;
+        }
+
+        .founder-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .founder-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .founder-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .founder-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(transparent, rgba(15, 15, 26, 0.9));
+            color: white;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all var(--transition-base);
+        }
+
+        .founder-card:hover .founder-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .founder-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .founder-role {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .founder-social {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .founder-social a {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .founder-social a:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Mission Banner */
+        .mission-banner {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--accent) 0%, #c73e54 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .mission-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mission-banner p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="homePage.html">Yallah<span>Bee3</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="homePage.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productServices.html">Marketplace</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="aboutus.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Resources.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contactUs.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-primary" href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb-custom mb-4">
+                <a href="homePage.html"><i class="fas fa-home me-1"></i> Home</a>
+                <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                <span>About Us</span>
+            </div>
+            <h1>Our Story</h1>
+            <p>Building Jordan's most trusted marketplace, one connection at a time.</p>
+        </div>
+    </section>
+
+    <!-- Accordion Section -->
+    <section class="accordion-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion accordion-flush" id="aboutAccordion">
+                        <div class="accordion-item reveal">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <div class="d-flex align-items-center">
+                                        <div class="accordion-icon">
+                                            <i class="fas fa-rocket"></i>
+                                        </div>
+                                        <span>Welcome to YallahBee3</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#aboutAccordion">
+                                <div class="accordion-body">
+                                    <p>Jordan's premier online marketplace, your go-to destination for buying and selling across the country. Founded by Ayham, YallahBee3 aims to revolutionize the way people connect and trade within their communities. With a passion for innovation and a commitment to empowering local businesses, our platform provides a user-friendly experience that facilitates seamless transactions and fosters a sense of community. Whether you're searching for a new home, selling your car, or exploring unique treasures, YallahBee3 is here to assist you every step of the way. Join us in building a vibrant marketplace that brings people together and drives economic growth across Jordan.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item reveal">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <div class="d-flex align-items-center">
+                                        <div class="accordion-icon">
+                                            <i class="fas fa-heart"></i>
+                                        </div>
+                                        <span>Our Values</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#aboutAccordion">
+                                <div class="accordion-body">
+                                    <p>At YallahBee3, we believe in the power of inclusivity and diversity. Our platform welcomes individuals from all walks of life, regardless of background or experience. Whether you're a seasoned entrepreneur or a first-time seller, YallahBee3 provides the tools and support you need to succeed. We strive to create an environment where everyone feels valued and respected, fostering a culture of collaboration and mutual growth. Through our commitment to inclusivity, we aim to empower individuals to achieve their goals and unlock their full potential.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item reveal">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <div class="d-flex align-items-center">
+                                        <div class="accordion-icon">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span>Customer Satisfaction</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#aboutAccordion">
+                                <div class="accordion-body">
+                                    <p>At the heart of YallahBee3 lies a dedication to customer satisfaction. We understand that trust is paramount in any transaction, which is why we prioritize transparency, security, and reliability in everything we do. From our intuitive user interface to our responsive customer support team, we're dedicated to providing an exceptional experience for both buyers and sellers alike. With YallahBee3, you can shop with confidence, knowing that your transactions are safe and your satisfaction is our top priority. Join us today and experience the difference for yourself!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Banner -->
+    <section class="mission-banner">
+        <div class="container text-center">
+            <h2>Our Mission</h2>
+            <p class="mx-auto">To create a thriving digital ecosystem where every Jordanian can buy, sell, and connect with confidence — building stronger communities through commerce.</p>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="founders-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Meet the Founders</h2>
+                <p class="section-subtitle">The visionaries behind Jordan's favorite marketplace</p>
+            </div>
+
+            
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <div class="founder-card">
+                        <img src="founderspictures/Ayham.jpg" alt="Ayham - Founder">
+                        <div class="founder-overlay">
+                            <div class="founder-name">Ayham</div>
+                            <div class="founder-role">Co-Founder & CMO</div>
+                            <div class="founder-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <h5 class="mb-3" style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">YallahBee3</h5>
+                    <p class="mb-4" style="opacity: 0.7; max-width: 300px;">Empowering local trade and economic growth across Jordan. Your community marketplace.</p>
+                    <div class="social-icons justify-content-start">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Platform</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="productServices.html">Marketplace</a></li>
+                        <li class="mb-2"><a href="calculations.html">Price Calculator</a></li>
+                        <li class="mb-2"><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="aboutus.html">Our Story</a></li>
+                        <li class="mb-2"><a href="aboutus.html">Founders</a></li>
+                        <li class="mb-2"><a href="contactUs.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="contactUs.html">Help Center</a></li>
+                        <li class="mb-2"><a href="contactUs.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="Resources.html">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 border-top">
+                <p class="mb-0" style="opacity: 0.5; font-size: 0.85rem;">© 2026 YallahBee3 Jordan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
